@@ -1,23 +1,45 @@
 {
   "manifest_version": 3,
   "name": "Unslop for YouTube",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Hide Shorts, already-watched videos, and AI/slop channels from a shared community list.",
-  "permissions": ["storage", "alarms"],
-  "host_permissions": ["https://raw.githubusercontent.com/*"],
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://raw.githubusercontent.com/Mohamedbuilds88/unslop/*"
+  ],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
     "default_title": "Unslop",
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
   },
   "content_scripts": [
     {
-      "matches": ["https://www.youtube.com/*"],
-      "js": ["content.js"],
-      "css": ["content.css"],
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
 }
