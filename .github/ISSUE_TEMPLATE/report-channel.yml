@@ -1,0 +1,30 @@
+name: Report a channel
+description: Suggest an AI-generated or slop channel for the community blocklist
+title: "Report: "
+labels: ["report"]
+body:
+  - type: input
+    id: channel
+    attributes:
+      label: Channel
+      description: The @handle and/or channel name, like "@somechannel | Some Channel"
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Why should it be blocked?
+      options:
+        - AI-generated videos (voice, footage or script)
+        - Reuploads or stolen content
+        - Mass-produced, repetitive videos
+        - Other (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Links to a few example videos, and what gave it away.
+    validations:
+      required: true
