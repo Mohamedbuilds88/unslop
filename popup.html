@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 300px; margin: 0; padding: 14px; font: 13px/1.4 system-ui, sans-serif; color: #111; }
+    h1 { font-size: 16px; margin: 0 0 4px; }
+    .stats { color: #555; margin-bottom: 12px; min-height: 18px; }
+    label.row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #eee; }
+    .sub { padding-left: 14px; color: #444; }
+    input[type=number] { width: 52px; }
+    h2 { font-size: 13px; margin: 14px 0 6px; }
+    textarea { width: 100%; box-sizing: border-box; height: 90px; font: 12px monospace; }
+    .hint { color: #777; font-size: 11px; margin: 2px 0 6px; }
+    button { font: inherit; padding: 5px 10px; border-radius: 6px; border: 1px solid #ccc; background: #f6f6f6; cursor: pointer; }
+    button.primary { background: #111; color: #fff; border-color: #111; }
+    .buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+    #blockThis { width: 100%; margin-bottom: 8px; }
+    .footer { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; color: #777; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <h1>Unslop</h1>
+  <div class="stats" id="status">Loading…</div>
+
+  <label class="row">Hide Shorts <input type="checkbox" id="hideShorts"></label>
+  <label class="row">Hide videos I've watched <input type="checkbox" id="hideWatched"></label>
+  <label class="row sub">…when red bar is at least <span><input type="number" id="watchedThreshold" min="1" max="100">%</span></label>
+  <label class="row sub">…or I opened it for 30s+ <input type="checkbox" id="rememberWatched"></label>
+
+  <h2>Blocked channels</h2>
+  <button id="blockThis" class="primary" hidden></button>
+  <textarea id="blocked" spellcheck="false" placeholder="@somechannel | Some Channel"></textarea>
+  <div class="hint">One per line. Use the @handle, the channel name, or both separated by |</div>
+  <div class="buttons"><button id="saveBlocked">Save list</button></div>
+
+  <div class="footer">
+    <span><span id="historyCount">0</span> videos remembered</span>
+    <button id="clearHistory">Clear</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

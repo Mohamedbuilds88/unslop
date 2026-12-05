@@ -1,0 +1,14 @@
+/* Anything the script decides to hide */
+.unslop-hidden {
+  display: none !important;
+}
+
+/* Shorts shelves, sidebar entries and search-result shelves */
+html.unslop-noshorts ytd-reel-shelf-renderer,
+html.unslop-noshorts ytd-rich-shelf-renderer[is-shorts],
+html.unslop-noshorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.unslop-noshorts grid-shelf-view-model:has(a[href^="/shorts/"]),
+html.unslop-noshorts ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.unslop-noshorts ytd-mini-guide-entry-renderer[aria-label="Shorts"] {
+  display: none !important;
+}
