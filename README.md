@@ -1,22 +1,30 @@
-# Unslop for YouTube (v0.1)
+# Unslop for YouTube
 
-Hides Shorts, videos you've already watched, and channels you block.
+A browser extension that cleans up your YouTube feed:
+
+- **Hides Shorts**: the Shorts rows, Shorts in search, and the sidebar link
+- **Hides videos you've already watched**, even when YouTube removes the red bar
+- **Hides AI and slop channels** from a shared community blocklist, plus your own blocks
 
 ## Install (Chrome, Edge, Brave, Opera)
-1. Unzip this folder somewhere you'll keep it.
+
+1. Click the green **Code** button on this page, then **Download ZIP**, and unzip it.
 2. Go to `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and pick the `unslop` folder.
+3. Click **Load unpacked** and pick the unzipped `unslop` folder (the one with `manifest.json` in it).
 4. Refresh any open YouTube tabs.
-5. Pin the extension (puzzle-piece icon) so the popup is one click away.
 
-## Using it
-- **Hide Shorts**: removes Shorts shelves, Shorts in search, and the Shorts sidebar link.
-- **Hide watched**: hides videos whose red bar is past your threshold, plus anything you've
-  had open for 30+ seconds (this catches videos where YouTube removed the red bar).
-- **Block a channel**: open one of its videos or its channel page, click the extension,
-  then click "Block …". Or type `@handle | Channel Name` lines into the list.
+## Community blocklist
 
-## If something stops working
-YouTube renames its page elements every so often. The element names live in
-`CARD_SELECTORS` and the helper functions in `content.js`, and in `content.css`.
-After editing, click the reload icon on the extension in `chrome://extensions`.
+The list lives in [`blocklist.txt`](blocklist.txt). Every copy of Unslop downloads it twice a day.
+You can turn it off in the extension's popup.
+
+**Suggesting a channel:** open one of its videos, click the Unslop icon, then click
+**Report as AI/slop**. Or [open a report](../../issues/new?template=report-channel.yml) directly.
+Every report is checked by hand before a channel is added.
+
+**Think a channel was added by mistake?** Open an issue and say why.
+
+## Privacy
+
+Unslop doesn't collect anything. Your settings, blocks and watch history stay in your browser.
+The only thing it downloads is `blocklist.txt` from this repo.

@@ -15,7 +15,7 @@
     button { font: inherit; padding: 5px 10px; border-radius: 6px; border: 1px solid #ccc; background: #f6f6f6; cursor: pointer; }
     button.primary { background: #111; color: #fff; border-color: #111; }
     .buttons { display: flex; gap: 6px; flex-wrap: wrap; }
-    #blockThis { width: 100%; margin-bottom: 8px; }
+    #channelButtons { margin-bottom: 8px; }
     .footer { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; color: #777; font-size: 11px; }
   </style>
 </head>
@@ -28,8 +28,16 @@
   <label class="row sub">…when red bar is at least <span><input type="number" id="watchedThreshold" min="1" max="100">%</span></label>
   <label class="row sub">…or I opened it for 30s+ <input type="checkbox" id="rememberWatched"></label>
 
+  <h2>Community blocklist</h2>
+  <label class="row">Hide channels on the shared list <input type="checkbox" id="useCommunityList"></label>
+  <div class="hint" id="communityStatus">Not downloaded yet</div>
+  <div class="buttons"><button id="refreshList">Update now</button></div>
+
   <h2>Blocked channels</h2>
-  <button id="blockThis" class="primary" hidden></button>
+  <div class="buttons" id="channelButtons" hidden>
+    <button id="blockThis" class="primary"></button>
+    <button id="reportThis">Report as AI/slop</button>
+  </div>
   <textarea id="blocked" spellcheck="false" placeholder="@somechannel | Some Channel"></textarea>
   <div class="hint">One per line. Use the @handle, the channel name, or both separated by |</div>
   <div class="buttons"><button id="saveBlocked">Save list</button></div>

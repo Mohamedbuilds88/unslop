@@ -1,9 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Unslop for YouTube",
-  "version": "0.1.0",
-  "description": "Hide Shorts, already-watched videos and channels you've blocked, so your YouTube feed shows things worth watching.",
-  "permissions": ["storage"],
+  "version": "0.2.0",
+  "description": "Hide Shorts, already-watched videos, and AI/slop channels from a shared community list.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://raw.githubusercontent.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_title": "Unslop",
     "default_popup": "popup.html"

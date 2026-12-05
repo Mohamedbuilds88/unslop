@@ -1,0 +1,11 @@
+# Unslop community blocklist
+# Channels listed here are hidden for everyone using Unslop with the community list turned on.
+#
+# Format: one channel per line, "@handle | Channel Name"
+# Lines starting with # are ignored.
+#
+# Only add channels after checking them yourself: mass-produced AI videos,
+# reuploads, or the same video copied over and over. Not "channels I don't like".
+#
+# To suggest a channel, open an issue: https://github.com/Mohamedbuilds88/unslop/issues/new?template=report-channel.yml
+

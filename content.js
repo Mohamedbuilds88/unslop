@@ -4,7 +4,9 @@
     hideWatched: true,
     watchedThreshold: 80,   // hide when the red bar is at least this % full
     rememberWatched: true,  // also hide videos you opened for 30s+, even with no red bar
-    blockedChannels: ''     // one channel per line: "@handle | Channel Name"
+    blockedChannels: '',    // one channel per line: "@handle | Channel Name"
+    useCommunityList: true, // also block channels on the shared GitHub list
+    communityList: ''       // downloaded by background.js
   };
   const HISTORY_KEY = 'watchedHistory';
   const HISTORY_MAX = 5000;
@@ -181,6 +183,9 @@
     settings = { ...settings, ...next };
     settings.watchedThreshold = Math.min(100, Math.max(1, Number(settings.watchedThreshold) || 80));
     blockKeys = parseBlocklist(settings.blockedChannels);
+    if (settings.useCommunityList) {
+      for (const k of parseBlocklist(settings.communityList)) blockKeys.add(k);
+    }
     document.documentElement.classList.toggle('unslop-noshorts', !!settings.hideShorts);
     schedule();
   }
